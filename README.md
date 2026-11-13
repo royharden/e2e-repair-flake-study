@@ -15,8 +15,7 @@ The report is escaped, self-contained HTML plus JSON and a relative SHA-256
 artifact manifest. It shows fixture outcomes, repair tags, explanations and a
 zero-cost no-live ledger. It makes no measured study claims.
 
-After separate runtime authorization and environment activation, the intended
-commands are:
+The local authored consistency check, which is not a study result, is:
 
 ```text
 m19 status
@@ -25,7 +24,10 @@ m19 demo --fixture --out <new-local-directory>
 m19 verify-report --out <report-directory> --manifest-sha256 <externally-retained-digest>
 ```
 
-These commands are prospective documentation, not executed examples. The report
+Run them with `PYTHONPATH` set to this repository's `src` directory:
+`python -m m19 ...`. A successful `verify-report` checks artifact consistency
+for that run's manifest digest. It does not authorize a study, Gate A, or Gate B.
+The report
 parent directory must already exist; the output directory must not exist. No
 overwrite, deletion, external assets, live input or network path is supported.
 Retain the returned manifest digest separately if later tamper binding matters.
